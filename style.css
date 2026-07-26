@@ -1,0 +1,701 @@
+    /* 讓所有元素更容易計算大小 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft JhengHei", sans-serif;
+      color: #141c26;
+    }
+
+    /* 上方導覽列 */
+    .site-header {
+      background-color: #141c26;
+      color: white;
+      padding: 20px 8%;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      position: sticky;
+      top: 0;
+    }
+
+    .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+    .navigation {
+      display: flex;
+      gap: 24px;
+    }
+
+    .navigation a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .navigation a:hover {
+      border-bottom: 2px solid white;
+    }
+
+    /* 首頁主視覺 */
+    .hero {
+      min-height: 600px;
+      padding: 100px 8%;
+
+      display: flex;
+      align-items: center;
+
+      background:
+        linear-gradient(
+          rgba(255, 255, 255, 0.75),
+          rgba(255, 255, 255, 0.75)
+        ),
+        linear-gradient(135deg, #dfe7ec, #ffffff);
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 24px;
+
+      color: white;
+      background-color: #141c26;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    /* 螢幕小於 700px 時使用手機版排列 */
+    @media (max-width: 700px) {
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .navigation {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 500px;
+        padding: 60px 24px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+  /* 關於我們 */
+.about {
+  padding: 100px 8%;
+  background-color: #eaeef1;
+}
+
+.about-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-image img {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.section-label {
+  color: #627282;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.about-text h2 {
+  margin: 10px 0 24px;
+  font-size: 40px;
+}
+
+.about-text p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* 關於我們的手機版 */
+@media (max-width: 700px) {
+  .about {
+    padding: 60px 24px;
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-image img {
+    height: 300px;
+  }
+
+  .about-text h2 {
+    font-size: 32px;
+  }
+}
+/* 服務項目 */
+.services {
+  padding: 100px 8%;
+  background-color: #ffffff;
+}
+
+.services-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 10px 0 16px;
+  font-size: 40px;
+}
+
+.section-heading > p:last-child {
+  color: #627282;
+  font-size: 18px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  padding: 32px 26px;
+  background-color: #eaeef1;
+  border-radius: 6px;
+
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(20, 28, 38, 0.15);
+}
+
+.service-icon {
+  margin-bottom: 20px;
+  font-size: 42px;
+}
+
+.service-card h3 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.service-card p {
+  min-height: 110px;
+  color: #4f5d69;
+  line-height: 1.8;
+}
+
+.service-card a {
+  color: #141c26;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.service-card a:hover {
+  text-decoration: underline;
+}
+
+/* 平板版：每排兩張卡片 */
+@media (max-width: 1000px) {
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 手機版：每排一張卡片 */
+@media (max-width: 700px) {
+  .services {
+    padding: 60px 24px;
+  }
+
+  .section-heading h2 {
+    font-size: 32px;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card p {
+    min-height: auto;
+  }
+}
+/* 聯絡我們 */
+.contact {
+  padding: 100px 8%;
+  background-color: #eaeef1;
+}
+
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  margin: 10px 0 24px;
+  font-size: 40px;
+}
+
+.contact-description {
+  margin-bottom: 40px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.contact-item {
+  margin-bottom: 28px;
+}
+
+.contact-item h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.contact-item p {
+  margin: 0;
+}
+
+.contact-item a {
+  color: #141c26;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+/* 表單白色方塊 */
+.contact-form {
+  padding: 40px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 15px 40px rgba(20, 28, 38, 0.1);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px;
+
+  font-family: inherit;
+  font-size: 16px;
+
+  background-color: #f8f9fa;
+  border: 1px solid #cbd3da;
+  border-radius: 4px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* 點進輸入框時的效果 */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid #627282;
+  border-color: transparent;
+}
+
+.consent-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.consent-row input {
+  margin-top: 4px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 15px;
+
+  color: white;
+  background-color: #141c26;
+
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+  background-color: #344453;
+}
+
+.form-note {
+  margin: 14px 0 0;
+  color: #627282;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 聯絡區塊手機版 */
+@media (max-width: 700px) {
+  .contact {
+    padding: 60px 24px;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-info h2 {
+    font-size: 32px;
+  }
+
+  .contact-form {
+    padding: 26px;
+  }
+}
+
+/* 手機選單按鈕 */
+.menu-button {
+  display: none;
+  width: 46px;
+  height: 42px;
+
+  color: white;
+  background-color: transparent;
+
+  font-size: 28px;
+  line-height: 1;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 手機版導覽列 */
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .navigation {
+    display: none;
+    width: 100%;
+    padding-top: 16px;
+
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navigation.is-open {
+    display: flex;
+  }
+
+  .navigation a {
+    padding: 12px 0;
+  }
+}
+/* 產品探索 */
+.products {
+  padding: 100px 8%;
+  background-color: #f7f9fa;
+}
+
+.products-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.product-card {
+  overflow: hidden;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(20, 28, 38, 0.1);
+
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(20, 28, 38, 0.18);
+}
+
+.product-image {
+  overflow: hidden;
+}
+
+.product-image img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+
+  transition: transform 0.4s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.07);
+}
+
+.product-content {
+  padding: 28px;
+}
+
+.product-tag {
+  margin: 0 0 12px;
+
+  color: #627282;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.product-content h3 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.product-content > p:not(.product-tag) {
+  min-height: 90px;
+  color: #4f5d69;
+  line-height: 1.8;
+}
+
+.product-content a {
+  color: #141c26;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.product-content a:hover {
+  text-decoration: underline;
+}
+
+/* 產品區塊平板版 */
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 產品區塊手機版 */
+@media (max-width: 700px) {
+  .products {
+    padding: 60px 24px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-content > p:not(.product-tag) {
+    min-height: auto;
+  }
+}
+/* 點擊導覽連結時平滑移動 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 避免標題被固定導覽列擋住 */
+section {
+  scroll-margin-top: 90px;
+}
+
+/* 公司位置 */
+.location {
+  padding: 100px 8%;
+  background-color: white;
+}
+
+.location-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.map-wrapper {
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 15px 40px rgba(20, 28, 38, 0.15);
+}
+
+.map-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 450px;
+  border: 0;
+}
+
+/* 網站頁尾 */
+.site-footer {
+  padding: 70px 8% 30px;
+  color: white;
+  background-color: #141c26;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+}
+
+.footer-brand h2,
+.footer-links h3,
+.footer-contact h3 {
+  margin-top: 0;
+}
+
+.footer-brand p {
+  max-width: 400px;
+  color: #c9d1d9;
+  line-height: 1.8;
+}
+
+.footer-links,
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a,
+.footer-contact a {
+  color: #c9d1d9;
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.footer-contact p {
+  margin: 0;
+  color: #c9d1d9;
+  line-height: 1.7;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 50px auto 0;
+  padding-top: 24px;
+
+  color: #9ba8b4;
+  text-align: center;
+  border-top: 1px solid #344453;
+}
+
+/* 地圖與頁尾手機版 */
+@media (max-width: 700px) {
+  .location {
+    padding: 60px 24px;
+  }
+
+  .map-wrapper iframe {
+    height: 350px;
+  }
+
+  .site-footer {
+    padding: 60px 24px 24px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+  }
+}
